@@ -16,7 +16,7 @@ const Home = ({ setUser }) => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="overflow-hidden bg-white text-[#15171A]">
+      <div className="overflow-hidden bg-white text-[var(--color-coral-text)]">
         <HomeNavbar onLogin={openLogin} />
         <HomeHero onLogin={openLogin} />
         <FeaturesSection />

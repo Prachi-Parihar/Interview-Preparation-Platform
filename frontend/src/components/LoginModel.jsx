@@ -31,7 +31,7 @@ const LoginModel = ({ onClose, setUser }) => {
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-2xl"
+        className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-[var(--color-coral-sidebar)]/80 backdrop-blur-2xl"
       >
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent" />

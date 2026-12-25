@@ -10,9 +10,9 @@ import {
 } from "react-icons/fi";
 
 const difficultyColor = {
-  Easy: "#34d399",
-  Medium: "#a78bfa",
-  Hard: "#f87171",
+  Easy: "var(--color-coral-success)",
+  Medium: "var(--color-coral-accent)",
+  Hard: "var(--color-coral-error)",
 };
 
 function ModuleCard({ mod, index }) {
@@ -47,7 +47,7 @@ function ModuleCard({ mod, index }) {
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-sm font-bold"
           style={{
-            color: difficultyColor[mod?.difficulty] || "#374151",
+            color: difficultyColor[mod?.difficulty] || "var(--color-coral-text)",
           }}
         >
           {index + 1}
@@ -71,7 +71,7 @@ function ModuleCard({ mod, index }) {
           <span
             className="hidden text-xs font-medium sm:block"
             style={{
-              color: difficultyColor[mod?.difficulty] || "#6b7280",
+              color: difficultyColor[mod?.difficulty] || "var(--color-coral-secondary)",
             }}
           >
             {mod?.difficulty || "General"}

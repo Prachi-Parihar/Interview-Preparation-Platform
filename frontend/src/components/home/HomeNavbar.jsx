@@ -19,7 +19,7 @@ const HomeNavbar = ({ onLogin }) => {
           </div>
           <div>
             <h1 className="font-bold text-gray-900">
-              Interview<span className="text-[#ab2552]">AI</span>
+              Interview<span className="text-[var(--color-coral-primary)]">AI</span>
             </h1>
             <p className="text-[10px] uppercase tracking-widest text-gray-400">
               Practice. Improve. Succeed.
@@ -32,7 +32,7 @@ const HomeNavbar = ({ onLogin }) => {
             <a
               key={item.label}
               href={item.href}
-              className="text-sm text-gray-600 transition hover:text-[#ab2552]"
+              className="text-sm text-gray-600 transition hover:text-coral-primary"
             >
               {item.label}
             </a>
@@ -41,7 +41,7 @@ const HomeNavbar = ({ onLogin }) => {
 
         <button
           onClick={onLogin}
-          className="flex items-center gap-2 rounded-xl bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ab2552]"
+          className="flex items-center gap-2 rounded-xl bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-coral-primary-hover"
         >
           Login <FaArrowRight size={12} />
         </button>

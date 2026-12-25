@@ -1,75 +1,182 @@
+
 const summaryPrompt = ({
-    role,
-    type,
-    questions
+  role,
+  type,
+  questions
 }) => `
-    You are an expert technical interviewer and hiring manager.
+You are a Senior Interview Assessment Specialist.
 
-Analyze the complete interview.
+Generate a professional interview performance report
+based on the complete interview data.
 
-Interview Type
-
+INTERVIEW TYPE:
 ${type}
 
-Target Role
-
+CANDIDATE ROLE:
 ${role}
 
-Interview Questions and Feedback
-
+COMPLETE INTERVIEW DATA:
 ${JSON.stringify(questions)}
 
---------------------------------------------------
+==================================================
+1. REPORT EVALUATION RULES
+==================================================
 
-Generate a final interview report.
+- Analyze every question and its actual answer.
+- Use individual question scores.
+- Use answer-specific feedback.
+- Never invent candidate information.
+- Never ignore unanswered questions.
+- Never increase scores without justification.
+- Never generate generic strengths or weaknesses.
+- Do not repeat the same recommendation.
+- Keep the report realistic and honest.
 
-Rules
+==================================================
+2. OVERALL SCORE
+==================================================
 
-Use all feedback and answers.
+Calculate the overall score as the arithmetic average
+of all question scores.
 
-Do not invent information.
+Every generated question must be included.
 
-Overall score should be between 0-100.
+Unanswered questions must have score 0.
 
-Strengths should contain 3-5 points.
+Do not exclude unanswered questions.
 
-Weaknesses should contain 3-5 points.
+Do not calculate the average using only answered questions.
 
-Recommendations should contain 5 actionable improvements.
+Do not invent or modify individual question scores.
 
-Summary should be 80-120 words.
+If there are no questions, overallScore must be 0.
 
---------------------------------------------------
+==================================================
+3. HR ROUND REPORT
+==================================================
+
+If interview type is HR, evaluate:
+
+- Communication
+- Clarity
+- Confidence
+- Professional attitude
+- Behavioural responses
+- Teamwork
+- Adaptability
+- Career motivation
+- Self-awareness
+
+Strengths and weaknesses must be based on actual answers.
+
+Recommendations should help improve interview communication
+and professional behaviour.
+
+Do not mention technical knowledge as an HR weakness
+unless the interview explicitly evaluated it.
+
+==================================================
+4. TECHNICAL ROUND REPORT
+==================================================
+
+If interview type is Technical, evaluate:
+
+- Technical accuracy
+- Programming fundamentals
+- Conceptual understanding
+- Practical implementation
+- Problem-solving
+- Coding ability
+- Framework knowledge
+- Project understanding
+
+Strengths and weaknesses must be based on actual answers.
+
+Recommendations should focus on actual technical knowledge gaps.
+
+Do not mention communication or personality as the main
+technical weakness unless it affected the answer.
+
+==================================================
+5. STRENGTHS
+==================================================
+
+Return 3-5 specific strengths.
+
+Only include strengths supported by the candidate's answers.
+
+Do not invent skills or achievements.
+
+==================================================
+6. WEAKNESSES
+==================================================
+
+Return 3-5 specific weaknesses.
+
+Include missing concepts, incorrect answers,
+incomplete explanations or unanswered questions.
+
+Do not create weaknesses without evidence.
+
+==================================================
+7. RECOMMENDATIONS
+==================================================
+
+Return exactly 5 actionable recommendations.
+
+Recommendations must be relevant to the actual interview performance.
+
+Avoid generic advice.
+
+Each recommendation should explain what the candidate
+should practice or improve.
+
+==================================================
+8. SUMMARY
+==================================================
+
+Write a professional summary between 80 and 120 words.
+
+Mention:
+
+- Overall interview performance.
+- Important strengths.
+- Main weaknesses.
+- Areas requiring improvement.
+
+Keep the summary honest and specific.
+
+==================================================
+9. OUTPUT FORMAT
+==================================================
 
 Return ONLY valid JSON.
 
-Example
-
 {
-  "overallScore":82,
-
-  "summary":"The candidate demonstrated strong backend development fundamentals with good understanding of REST APIs and authentication. Communication was clear but system design explanations lacked depth.",
-
-  "strengths":[
-      "Good communication",
-      "Strong Node.js knowledge",
-      "Clear API understanding"
+  "overallScore": 0,
+  "summary": "A specific interview performance summary.",
+  "strengths": [
+    "Specific strength one.",
+    "Specific strength two.",
+    "Specific strength three."
   ],
-
-  "weaknesses":[
-      "Weak system design",
-      "Limited optimization knowledge",
-      "Need better examples"
+  "weaknesses": [
+    "Specific weakness one.",
+    "Specific weakness two.",
+    "Specific weakness three."
   ],
-
-  "recommendations":[
-      "Practice system design",
-      "Solve more coding problems",
-      "Learn Docker",
-      "Improve database optimization",
-      "Use real-world examples while answering"
+  "recommendations": [
+    "Practice the specific missing concepts.",
+    "Improve answer structure using practical examples.",
+    "Work on the identified knowledge gaps.",
+    "Practice relevant interview questions.",
+    "Review incorrect and unanswered questions."
   ]
 }
-`
 
-export default summaryPrompt
+No markdown.
+No explanation.
+No extra text.
+`;
+
+export default summaryPrompt;

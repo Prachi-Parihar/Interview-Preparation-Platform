@@ -29,9 +29,9 @@ const features = [
 
 const FeaturesSection = () => {
   return (
-    <section id="features" className="bg-[#F5F5F5] py-20 sm:py-24">
+    <section id="features" className="bg-[var(--color-coral-background)] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ab2552]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-coral-primary)]">
           Everything in one place
         </p>
         <h2 className="mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">

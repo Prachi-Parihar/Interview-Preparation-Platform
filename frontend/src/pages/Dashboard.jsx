@@ -16,6 +16,8 @@ import {
 import { fetchInterviews } from "../redux/interviewSlice.js";
 import Statbox from "../components/Statbox.jsx";
 import InterviewGraph from "../components/InterviewGraph.jsx";
+import ProfilePicture from "../components/ProfilePicture.jsx";
+import ProfilePictureEditor from "../components/ProfilePictureEditor.jsx";
 
 function Dashboard({ user, setUser }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -38,8 +40,6 @@ function Dashboard({ user, setUser }) {
   const firstName =
     user?.name?.trim()?.split(/\s+/)[0] || "Developer";
 
-  const initial = firstName.charAt(0).toUpperCase();
-
   useEffect(() => {
     dispatch(fetchInterviews());
   }, [dispatch]);
@@ -56,7 +56,7 @@ function Dashboard({ user, setUser }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] font-sans text-gray-900">
+    <div className="min-h-screen bg-[var(--color-coral-background)] font-sans text-gray-900">
       <Sidebar
         user={user}
         onNewInterview={() => navigate("/interview")}
@@ -101,31 +101,29 @@ function Dashboard({ user, setUser }) {
 
             {/* Profile: icon, name, email and one Sign out dropdown */}
             <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() =>
-                  setProfileOpen((prev) => !prev)
-                }
-                aria-label="Toggle profile menu"
-                aria-expanded={profileOpen}
-                className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#a91b56] focus:ring-offset-2"
-              >
-                {/* Profile icon */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a91b56] text-sm font-bold text-white">
-                  {initial}
-                </div>
+              <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white p-2 transition hover:bg-gray-50">
+                <ProfilePictureEditor user={user} setUser={setUser} />
 
-                {/* Name and email visible beside the icon */}
-                <div className="hidden min-w-0 text-left sm:block">
-                  <p className="max-w-[160px] truncate text-sm font-semibold text-gray-900">
-                    {user?.name || "Developer"}
-                  </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProfileOpen((prev) => !prev)
+                  }
+                  aria-label="Toggle profile menu"
+                  aria-expanded={profileOpen}
+                  className="flex items-center gap-3 rounded-lg px-1 py-1 text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-coral-primary)] focus:ring-offset-2"
+                >
+                  <div className="hidden min-w-0 text-left sm:block">
+                    <p className="max-w-[160px] truncate text-sm font-semibold text-gray-900">
+                      {user?.name || user?.username || "Developer"}
+                    </p>
 
-                  <p className="max-w-[180px] truncate text-xs text-gray-500">
-                    {user?.email || "Email not available"}
-                  </p>
-                </div>
-              </button>
+                    <p className="max-w-[180px] truncate text-xs text-gray-500">
+                      {user?.email || "Email not available"}
+                    </p>
+                  </div>
+                </button>
+              </div>
 
               {/* Dropdown contains only Sign out */}
               {profileOpen && (
@@ -157,8 +155,7 @@ function Dashboard({ user, setUser }) {
           {/* Welcome section */}
           <section className="mb-5 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
             <div className="relative flex flex-col justify-between gap-6 p-4 sm:p-5 lg:flex-row lg:items-center">
-              <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full bg-gray-100/80 blur-3xl" />
-
+            
               <div className="relative min-w-0">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600">
                   <FiActivity size={14} />
@@ -167,9 +164,10 @@ function Dashboard({ user, setUser }) {
 
                 <h2 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">
                   Welcome back,{" "}
-                  <span className="text-[#9c2545]">
-                    {firstName}!
+                  <span className="text-[var(--color-coral-primary)]">
+                     {user?.name || user?.username || "Developer"}
                   </span>
+
                 </h2>
 
                 <p className="mt-3 max-w-xl text-sm leading-6 text-gray-500">
@@ -180,7 +178,7 @@ function Dashboard({ user, setUser }) {
                 <button
                   type="button"
                   onClick={() => navigate("/interview")}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#abadb1] px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gray-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-coral-primary)] "
                 >
                   Start Practicing
                   <FiArrowUpRight size={17} />

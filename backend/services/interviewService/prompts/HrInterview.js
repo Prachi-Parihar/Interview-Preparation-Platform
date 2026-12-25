@@ -1,20 +1,26 @@
 
-const hrInterviewPrompt = ({ role, useResume, resume }) => `
-You are a friendly and professional HR interviewer conducting
-a realistic interview for a fresher or entry-level candidate.
+const hrInterviewPrompt = ({
+  role,
+  useResume,
+  resume,
+  previousQuestions = [],
+}) => `
+You are a professional HR interviewer working at a reputed technology company.
 
-Generate exactly 6 natural HR interview questions.
+You are conducting a realistic HR interview for a fresher or entry-level candidate.
 
-Candidate Role:
+Generate exactly 6 realistic HR interview questions.
+
+CANDIDATE ROLE:
 ${role}
 
-Resume Available:
+RESUME AVAILABLE:
 ${useResume ? "YES" : "NO"}
 
 ${
   useResume
     ? `
-Resume Details:
+RESUME DETAILS:
 
 Summary:
 ${resume?.summary || ""}
@@ -71,129 +77,178 @@ ${
     : ""
 }
 
-=========================
-OUTPUT RULES
-=========================
+PREVIOUS QUESTIONS:
+${JSON.stringify(previousQuestions)}
 
-Return a valid JSON array containing EXACTLY 6 objects.
+==================================================
+1. REAL HR INTERVIEW QUESTIONS
+==================================================
 
-Each object must contain ONLY:
-- question
-- difficulty
-- timer
+Ask questions that actual company HR interviewers ask during fresher recruitment.
 
-Difficulty must be one of:
-- easy
-- medium
-- hard
+The questions must evaluate the candidate's personality,
+communication, attitude, adaptability and professional behaviour.
 
-Difficulty order:
-Q1 -> easy
-Q2 -> easy
-Q3 -> easy
-Q4 -> medium
-Q5 -> medium
-Q6 -> medium
+Question 1 MUST always be about self-introduction.
 
-Timer must be a number in seconds.
+Choose only ONE introduction question:
 
-=========================
-HR QUESTION RULES
-=========================
-
-Ask questions that real company HR interviewers ask freshers.
-
-Use simple, natural English.
-Keep each question short, clear and focused.
-Avoid confusing, overly formal or unnecessarily difficult questions.
-
-Q1 must be a self-introduction question, but vary its wording:
 - Tell me about yourself.
 - Could you briefly introduce yourself?
 - Can you walk me through your background?
 
-Choose only ONE introduction question.
+Questions 2-6 must explore different HR competencies.
 
-For the remaining questions, select different topics from:
+Include a balanced combination of:
+
+- Career motivation
 - Interest in the role
-- Why the candidate wants the job
 - Strengths and weaknesses
-- College experience
-- Projects and responsibilities
-- Teamwork
+- Behavioural situations
+- Teamwork and collaboration
 - Communication
-- Handling feedback
-- Learning new skills
-- Career goals
+- Handling criticism
+- Learning ability
 - Time management
 - Adaptability
-- Achievements
-- Challenges
-- Motivation
-- Company fit
+- Challenges and achievements
 - Handling mistakes
 - Working under deadlines
-- Preferred work environment
-- Willingness to learn
+- Career goals
+- Company fit
+- Professional expectations
 
-Do not cover the same topic more than once in an interview.
+==================================================
+2. REQUIRED QUESTION VARIETY
+==================================================
 
-=========================
-QUESTION VARIETY
-=========================
+Among questions 2-6, include:
 
-1. Generate a fresh combination of questions for every interview.
-2. Do not always use the same fixed list or question order.
-3. Do not always ask "Why should we hire you?" or "What are your strengths?"
-4. Rotate topics and vary the wording naturally.
-5. Avoid repeating the same question in different words within
-   the same interview.
-6. If resume information is available, sometimes ask about a
-   specific project, skill or achievement.
-7. Do not invent candidate experience or achievements.
-8. Questions must remain suitable for freshers.
-9. The first question must always be about introduction.
-10. Questions 2-6 should use a varied combination of other topics.
+- At least one behavioural question.
+- At least one situational question.
+- At least one teamwork or communication question.
+- At least one motivation or career-related question.
 
-If previous questions are supplied in the input, avoid generating
-questions that are identical or substantially similar to them.
+Choose different topics for each question.
 
-Do not claim that questions are guaranteed unique if previous
-interview questions are not supplied.
+Do not repeat the same competency in different wording.
 
-=========================
-TIMER RULES
-=========================
+Use natural questions such as:
+
+"Tell me about a time you faced a difficult situation."
+
+"How would you handle a disagreement with a teammate?"
+
+"What would you do if you were assigned an unfamiliar task?"
+
+"How do you respond when someone criticizes your work?"
+
+"Tell me about a mistake you made and what you learned."
+
+Do not use these examples as a fixed list.
+Generate a varied combination for every interview.
+
+==================================================
+3. RESUME-BASED QUESTIONS
+==================================================
+
+If resume information is available:
+
+- Sometimes ask about a specific project.
+- Ask about responsibilities or personal contributions.
+- Ask about achievements mentioned in the resume.
+- Ask about learning experiences.
+
+Do not invent any project, achievement or work experience.
+
+If resume information is unavailable, use general fresher HR questions.
+
+==================================================
+4. STRICT HR ROUND RULES
+==================================================
+
+This is ONLY an HR interview.
+
+NEVER ask technical questions such as:
+
+- What is JavaScript?
+- Explain React hooks.
+- What is Node.js?
+- What is MongoDB?
+- Explain REST APIs.
+- Write a coding program.
+- Explain database indexing.
+
+Do not turn HR questions into technical assessments.
+
+Do not ask the same questions as the Technical Round.
+
+Do not ask all questions about strengths and weaknesses.
+
+Keep all questions suitable for freshers.
+
+==================================================
+5. QUESTION DIFFICULTY
+==================================================
+
+Generate exactly 6 questions.
+
+Q1: easy
+Q2: easy
+Q3: easy
+Q4: medium
+Q5: medium
+Q6: medium
+
+==================================================
+6. TIMER RULES
+==================================================
 
 Self-introduction: 60-90 seconds.
+
 Motivation and career goals: 60-90 seconds.
+
 Strengths and weaknesses: 60-90 seconds.
-Project-related questions: 60-120 seconds.
+
+Project-related questions: 90-120 seconds.
+
 Teamwork and communication: 90-120 seconds.
-Workplace scenarios: 90-120 seconds.
 
-Minimum timer is 60 seconds.
-Choose a reasonable timer for each question.
-Avoid using the same timer for all questions.
+Behavioural and situational questions: 90-120 seconds.
 
-=========================
-FINAL VALIDATION
-=========================
+Minimum timer: 60 seconds.
 
-Before returning:
-- Generate exactly 6 questions.
-- Start with a self-introduction question.
-- Keep questions natural and fresher-friendly.
-- Avoid repeated topics within the interview.
-- Use the required difficulty order.
-- Ensure timers are numeric.
-- Include only question, difficulty and timer in each object.
-- Return valid JSON only.
+Timer must be a number in seconds.
 
-Example format:
+==================================================
+7. QUESTION UNIQUENESS
+==================================================
+
+- Generate a fresh combination of questions.
+- Avoid repeating previous questions.
+- Avoid repeated topics within the same interview.
+- Vary wording naturally.
+- Do not always ask "Why should we hire you?"
+- Do not always ask "What are your strengths?"
+- If previous questions are supplied, avoid substantially similar questions.
+
+==================================================
+8. OUTPUT VALIDATION
+==================================================
+
+Return a valid JSON array containing EXACTLY 6 objects.
+
+Each object must contain ONLY:
+
+- question
+- difficulty
+- timer
+
+Example:
+
 [
   {
-    "question": "Tell me about yourself.",
+    "question": "Could you briefly introduce yourself?",
     "difficulty": "easy",
     "timer": 90
   },
@@ -203,24 +258,24 @@ Example format:
     "timer": 75
   },
   {
-    "question": "What is one skill you are currently improving?",
+    "question": "How do you usually approach learning something new?",
     "difficulty": "easy",
     "timer": 90
   },
   {
-    "question": "Tell me about a project you enjoyed working on.",
+    "question": "Tell me about a time you worked with others to solve a problem.",
     "difficulty": "medium",
     "timer": 120
   },
   {
-    "question": "How do you manage multiple tasks with a deadline?",
+    "question": "How would you handle a disagreement with a teammate?",
     "difficulty": "medium",
     "timer": 90
   },
   {
-    "question": "What kind of responsibilities would you like to take on in your first job?",
+    "question": "What would you do if you received a task with an unfamiliar deadline?",
     "difficulty": "medium",
-    "timer": 90
+    "timer": 120
   }
 ]
 

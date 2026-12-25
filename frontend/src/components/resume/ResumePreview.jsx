@@ -25,7 +25,7 @@ const ResumePreview = ({ resume }) => {
 
         <button
           onClick={() => window.print()}
-          className="flex items-center gap-2 rounded-xl bg-[#ab2552] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8f1d43]"
+          className="flex items-center gap-2 rounded-xl bg-[var(--color-coral-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-coral-primary-hover"
         >
           <Download size={17} />
           Download PDF

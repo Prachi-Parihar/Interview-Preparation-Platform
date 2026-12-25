@@ -11,7 +11,7 @@ const InterviewTypes = () => {
     <section className="py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ab2552]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-coral-primary)]">
             Choose your practice
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-5xl">
@@ -39,7 +39,7 @@ const InterviewTypes = () => {
           </div>
         </div>
 
-        <div className="min-h-[320px] rounded-3xl bg-[#F5F5F5] p-6 sm:p-9">
+        <div className="min-h-[320px] rounded-3xl bg-[var(--color-coral-background)] p-6 sm:p-9">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
@@ -59,7 +59,7 @@ const InterviewTypes = () => {
               <ul className="mt-4 space-y-3">
                 {(interviewTabs[tab]?.checks || []).map((check) => (
                   <li key={check} className="flex items-start gap-3 text-sm text-gray-700">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ab2552] text-white">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-coral-primary)] text-white">
                       <FaCheck size={10} />
                     </span>
                     {check}

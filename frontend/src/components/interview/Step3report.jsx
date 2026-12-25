@@ -47,7 +47,7 @@ function Step3report({ report, user }) {
             className="text-left"
           >
             <h1 className="text-base font-bold tracking-tight">
-              Interview<span className="text-[#ab2552]">AI</span>
+              Interview<span className="text-[var(--color-coral-primary)]">AI</span>
             </h1>
             <p className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">
               Interview Prep

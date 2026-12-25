@@ -33,7 +33,7 @@ const HomeHero = ({ onLogin }) => {
             <br />
             Before You Face
             <br />
-            <span className="text-[#ab2552]">The Interview.</span>
+            <span className="text-[var(--color-coral-primary)]">The Interview.</span>
           </motion.h1>
 
           <p className="mt-6 max-w-lg leading-7 text-gray-600">
@@ -45,7 +45,7 @@ const HomeHero = ({ onLogin }) => {
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               onClick={onLogin}
-              className="flex items-center gap-2 rounded-xl bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#ab2552]"
+              className="flex items-center gap-2 rounded-xl bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-coral-primary-hover"
             >
               Start a Practice Session <FaArrowRight size={12} />
             </button>
@@ -74,7 +74,7 @@ const HomeHero = ({ onLogin }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="overflow-hidden rounded-3xl border border-black/10 bg-[#F5F5F5] p-4 sm:p-5"
+          className="overflow-hidden rounded-3xl border border-black/10 bg-[var(--color-coral-background)] p-4 sm:p-5"
         >
           <div className="flex items-center justify-between border-b border-black/10 pb-4">
             <div className="flex items-center gap-3">
@@ -104,7 +104,7 @@ const HomeHero = ({ onLogin }) => {
           </div>
 
           <div className="mt-4 rounded-2xl border border-pink-100 bg-white p-4 sm:p-5">
-            <p className="text-sm font-semibold text-[#ab2552]">
+            <p className="text-sm font-semibold text-[var(--color-coral-primary)]">
               AI-Powered Interview
             </p>
             <p className="mt-2 text-sm leading-6 text-gray-600">

@@ -15,7 +15,7 @@ const ResumeTabs = ({ activeTab, setActiveTab }) => {
           onClick={() => setActiveTab(id)}
           className={`flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition ${
             activeTab === id
-              ? "border-[#ab2552] text-[#ab2552]"
+              ? "border-[var(--color-coral-primary)] text-[var(--color-coral-primary)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >

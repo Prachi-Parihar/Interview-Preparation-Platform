@@ -31,6 +31,16 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 150,
     },
+
+    profilePicture: {
+      type: String,
+      default: null,
+    },
+
+    profilePicturePublicId: {
+      type: String,
+      default: null,
+    },
   },
   {
     timestamps: true,

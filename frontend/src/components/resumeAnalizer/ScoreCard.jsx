@@ -31,7 +31,7 @@ function ScoreCard({ score = 0 }) {
               cy="60"
               r={radius}
               fill="none"
-              stroke="#e5e7eb"
+              stroke="var(--color-coral-border)"
               strokeWidth="10"
             />
 
@@ -40,7 +40,7 @@ function ScoreCard({ score = 0 }) {
               cy="60"
               r={radius}
               fill="none"
-              stroke="#8d1a40"
+              stroke="var(--color-coral-primary)"
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={circumference}

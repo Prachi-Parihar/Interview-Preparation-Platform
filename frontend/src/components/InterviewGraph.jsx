@@ -43,21 +43,21 @@ function AreaGraphCard({ title, data, count, color, index }) {
             </defs>
 
             <CartesianGrid
-              stroke="#eeeeee"
+              stroke="var(--color-coral-border)"
               strokeDasharray="4 4"
               vertical={false}
             />
 
             <XAxis
               dataKey="name"
-              tick={{ fill: "#6b7280", fontSize: 10 }}
+              tick={{ fill: "var(--color-coral-secondary)", fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
 
             <YAxis
               domain={[0, 100]}
-              tick={{ fill: "#6b7280", fontSize: 10 }}
+              tick={{ fill: "var(--color-coral-secondary)", fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
@@ -66,7 +66,7 @@ function AreaGraphCard({ title, data, count, color, index }) {
               formatter={(value) => [`${value}%`, "Score"]}
               contentStyle={{
                 borderRadius: "8px",
-                border: "1px solid #e5e7eb",
+                border: "1px solid var(--color-coral-border)",
                 fontSize: "12px",
               }}
             />
@@ -111,7 +111,7 @@ function InterviewGraph({
         title="Technical Interviews"
         data={technicalData}
         count={technicalCount}
-        color="#111827"
+        color="var(--color-coral-text)"
         index={0}
       />
 
@@ -119,7 +119,7 @@ function InterviewGraph({
         title="HR Interviews"
         data={hrData}
         count={hrCount}
-        color="#ab2552"
+        color="var(--color-coral-primary)"
         index={1}
       />
     </div>

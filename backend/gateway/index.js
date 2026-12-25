@@ -29,6 +29,12 @@ app.get("/", (req, res) => {
   res.send("Gateway server is running");
 });
 
+app.use(
+  "/api/auth/profile-picture",
+  isAuth,
+  proxyWithHeaders(process.env.AUTH_SERVICE_URL, "/profile-picture")
+);
+
 app.use("/api/auth", authProxy);
 
 app.use(

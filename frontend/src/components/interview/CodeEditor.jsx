@@ -46,7 +46,7 @@ function CodeEditor({ onClose, onSubmitCode }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.25 }}
-          className='fixed inset-x-3 top-4 bottom-4 sm:inset-x-6 sm:top-6 sm:bottom-6 md:inset-x-10 md:top-8 md:bottom-8 z-50 flex flex-col overflow-hidden rounded-2xl bg-[#0E1016] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)]'>
+          className='fixed inset-x-3 top-4 bottom-4 sm:inset-x-6 sm:top-6 sm:bottom-6 md:inset-x-10 md:top-8 md:bottom-8 z-50 flex flex-col overflow-hidden rounded-2xl bg-[var(--color-coral-sidebar)] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)]'>
 
             <div className='absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-transparent pointer-events-none'/>
 
@@ -65,7 +65,7 @@ function CodeEditor({ onClose, onSubmitCode }) {
                   setCode(DEFAULT_CODE[l])}}
                  className={`text-xs px-2.5 py-1 rounded-lg capitalize transition-all ${
                       lang === l
-                        ? "bg-white text-[#0A0A0A] font-semibold"
+                        ? "bg-white text-[var(--color-coral-sidebar)] font-semibold"
                         : "text-white/40 hover:text-white/70 hover:bg-white/8"
                     }`}>
                       {l}
@@ -102,7 +102,7 @@ function CodeEditor({ onClose, onSubmitCode }) {
             </div>
 
             <div className='relative border-t border-white/8 px-4 py-3 flex justify-end'>
-            <button onClick={()=>onSubmitCode?.(code)} className='flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg bg-white text-[#0A0A0A] font-semibold hover:bg-white/90 transition-all'>Add To Answer</button>
+            <button onClick={()=>onSubmitCode?.(code)} className='flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg bg-white text-[var(--color-coral-sidebar)] font-semibold hover:bg-white/90 transition-all'>Add To Answer</button>
             </div>
 
         </motion.div>

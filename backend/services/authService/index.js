@@ -1,6 +1,7 @@
 import "dotenv/config";
-import express from "express"
-import { connectToMongoDB } from "./configs/db.js"
+
+import express from "express";
+import { connectToMongoDB } from "./configs/db.js";
 import authRouter from "./routes/authRoute.js";
 import cookieParser from "cookie-parser";
 
@@ -17,5 +18,5 @@ const PORT = process.env.PORT || 3001;
 app.use("/", authRouter);
 
 app.listen(PORT, () => {
-    console.log(`Auth Service is running on port ${PORT}`);
+  console.log(`Auth Service is running on port ${PORT}`);
 });

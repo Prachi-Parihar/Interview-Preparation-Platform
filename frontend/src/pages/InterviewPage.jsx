@@ -30,7 +30,7 @@ function InterviewPage({user , setUser}) {
 
     if(loading){
         return(
-            <div className="min-h-screen bg-[#07000F] flex items-center justify-center">
+            <div className="min-h-screen bg-[var(--color-coral-sidebar)] flex items-center justify-center">
         <div className="w-12 h-12 rounded-full border-4 border-white/20 border-t-white animate-spin" />
       </div>
         )

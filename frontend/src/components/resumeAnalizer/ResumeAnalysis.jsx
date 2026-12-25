@@ -33,7 +33,7 @@ function ResumeAnalysis({ resume, onReset }) {
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8d1a40] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#7a183f]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-coral-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-coral-primary-hover"
           >
             <FiRefreshCw size={16} />
             Analyze Another Resume
@@ -71,7 +71,7 @@ function ResumeAnalysis({ resume, onReset }) {
                 aria-valuemax={100}
               >
                 <div
-                  className="h-full rounded-full bg-[#8d1a40] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--color-coral-primary)] transition-all duration-500"
                   style={{ width: `${score}%` }}
                 />
               </div>

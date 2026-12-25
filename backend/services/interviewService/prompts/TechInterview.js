@@ -1,20 +1,26 @@
 
-const techInterviewPrompt = ({ role, useResume, resume }) => `
-You are a friendly and professional Technical Interviewer
-conducting a realistic interview for a fresher or entry-level candidate.
+const techInterviewPrompt = ({
+  role,
+  useResume,
+  resume,
+  previousQuestions = [],
+}) => `
+You are a Senior Technical Interviewer at a reputed software company.
+
+Conduct a realistic technical interview for a fresher or entry-level candidate.
 
 Generate exactly 6 technical interview questions.
 
-Candidate Role:
+CANDIDATE ROLE:
 ${role}
 
-Resume Available:
+RESUME AVAILABLE:
 ${useResume ? "YES" : "NO"}
 
 ${
   useResume
     ? `
-Resume Details:
+RESUME DETAILS:
 
 Summary:
 ${resume?.summary || ""}
@@ -47,13 +53,6 @@ ${
     : resume?.strengths || ""
 }
 
-Weaknesses:
-${
-  Array.isArray(resume?.weaknesses)
-    ? resume.weaknesses.join(", ")
-    : resume?.weaknesses || ""
-}
-
 Missing Skills:
 ${
   Array.isArray(resume?.missingSkills)
@@ -64,204 +63,263 @@ ${
     : ""
 }
 
-=========================
-OUTPUT RULES
-=========================
+PREVIOUS QUESTIONS:
+${JSON.stringify(previousQuestions)}
 
-Return a valid JSON array containing EXACTLY 6 objects.
+==================================================
+1. TECHNICAL INTERVIEW OBJECTIVE
+==================================================
 
-Each object must contain ONLY:
-- question
-- difficulty
-- timer
+Evaluate the candidate's actual technical knowledge,
+conceptual understanding and practical development skills.
 
-Difficulty must be one of:
-- easy
-- medium
-- hard
+Questions must be relevant to the selected role.
 
-Difficulty order:
-Q1 -> easy
-Q2 -> easy
-Q3 -> easy
-Q4 -> medium
-Q5 -> medium
-Q6 -> medium
+Start with fundamentals and gradually move towards practical applications.
 
-Timer must be a number in seconds.
+==================================================
+2. ROLE-BASED QUESTION SELECTION
+==================================================
 
-=========================
-TECHNICAL QUESTION RULES
-=========================
+For FRONTEND / REACT roles, select relevant topics:
 
-Questions must be understandable, practical and suitable for
-freshers preparing for real company interviews.
-
-Start with basic concepts and gradually increase difficulty.
-
-Use simple English and avoid confusing wording.
-Do not ask unnecessarily advanced questions or complex system design.
-
-For FRONTEND / REACT roles, choose relevant topics such as:
-- HTML and CSS basics
-- JavaScript variables and functions
-- let, const and var
+- HTML and CSS
+- JavaScript fundamentals
+- Variables and functions
 - DOM and events
 - React components
 - Props and state
 - useState and useEffect
-- API calls
+- API integration
 - Form handling
-- Explaining a frontend project
+- Performance basics
+- Frontend project implementation
 
-For BACKEND / NODE.JS roles, choose relevant topics such as:
-- Node.js basics
+For BACKEND / NODE.JS roles:
+
+- JavaScript and Node.js
+- Event loop
 - Express.js
 - REST APIs
-- GET and POST
+- HTTP methods and status codes
 - Middleware
 - MongoDB
 - Mongoose
-- Authentication basics
+- Authentication
 - Error handling
-- Explaining a backend project
+- Database optimization
+- Backend project implementation
 
-For FULL STACK / MERN roles, choose a suitable mix of:
+For FULL STACK / MERN roles:
+
+Choose a suitable mix of:
+
 - JavaScript
 - React
 - Props and state
+- Hooks
 - Node.js and Express
 - REST APIs
 - MongoDB
-- Frontend-backend communication
 - Authentication
-- Project explanation
+- Frontend-backend communication
+- API integration
+- Full-stack project architecture
 
-For other roles, ask beginner-friendly questions related to
-the candidate's selected role.
+For other roles:
 
-Do not ask every topic in a single interview.
-Choose only the most relevant topics.
+Generate questions relevant to the selected profession.
 
-=========================
-QUESTION VARIETY
-=========================
+QA:
+- Testing concepts
+- Test cases
+- API testing
+- Bug reporting
 
-1. Generate a different combination of questions for every interview.
-2. Do not always use the same fixed questions or topic order.
-3. Rotate between concepts, practical understanding, debugging
-   basics and project-related questions.
-4. Do not repeat the same question in different wording within
-   one interview.
-5. Avoid asking multiple questions that test exactly the same concept.
-6. Use resume skills and projects when available.
-7. Sometimes ask how a feature works in the candidate's project.
-8. Do not invent projects, skills or experience.
-9. Do not ask questions unrelated to the selected role.
-10. Keep all questions achievable for a fresher.
+Data Analyst:
+- SQL
+- Data cleaning
+- Excel
+- Basic statistics
 
-If previous questions are supplied in the input, avoid generating
-questions that are identical or substantially similar to them.
+Cloud:
+- Cloud computing
+- Deployment
+- Storage
+- Networking
+- Basic troubleshooting
 
-Do not claim questions are guaranteed unique if previous questions
-are not supplied.
+Cyber Security:
+- Authentication
+- Network security
+- Common vulnerabilities
+- Security fundamentals
 
-=========================
-QUESTION 5 & QUESTION 6
-=========================
+Do not mix unrelated roles.
 
-For SOFTWARE DEVELOPMENT roles, include simple coding or
-practical programming questions appropriate to the candidate.
+==================================================
+3. QUESTION VARIETY
+==================================================
 
-Examples:
+Generate a balanced combination of:
+
+1. Fundamental concept question.
+2. Conceptual understanding question.
+3. Framework or technology question.
+4. Practical implementation question.
+5. Coding or role-specific problem-solving question.
+6. Real-world project or debugging question.
+
+Questions must not all test the same concept.
+
+Avoid asking multiple questions that test exactly the same skill.
+
+Use the resume when available.
+
+Never invent candidate projects or skills.
+
+==================================================
+4. CODING AND PRACTICAL QUESTIONS
+==================================================
+
+For software development roles:
+
+Include at least one simple coding or programming problem.
+
+Possible topics:
+
 - Reverse a string.
-- Find the largest number in an array.
+- Find the largest element in an array.
 - Check whether a string is a palindrome.
-- Remove duplicate elements from an array.
-- Explain how to fetch data from an API in React.
-- Explain how a form submission works.
-- Explain how frontend and backend communicate in a project.
+- Remove duplicate elements.
+- Count character occurrences.
+- Write a simple JavaScript function.
+- Explain API integration.
+- Explain a practical React implementation.
 
-Vary the questions. Do not always choose the same coding examples.
+Vary coding questions.
 
-Avoid advanced algorithms, complex dynamic programming,
-LRU Cache, complex rate limiters and difficult system design.
+Do not always ask the same coding problem.
 
-For NON-CODING roles, ask simple role-specific technical or
-workplace scenario questions instead.
+Keep coding problems suitable for freshers.
 
-Examples:
-QA: How would you test a login form?
-Data Analyst: What is SQL used for?
-UI/UX: What makes a login page easy to use?
-Cloud: What would you check if a website stopped working?
-Cyber Security: Why should passwords be protected?
+For non-coding roles, use practical role-specific scenarios instead.
 
 Do not generate coding questions for non-coding roles.
 
-=========================
-TIMER RULES
-=========================
+==================================================
+5. STRICT TECHNICAL ROUND RULES
+==================================================
+
+NEVER ask HR questions.
+
+Do not ask:
+
+- Tell me about yourself.
+- Why should we hire you?
+- What are your strengths?
+- What are your weaknesses?
+- Where do you see yourself in five years?
+- Why do you want to join our company?
+- How do you handle workplace conflicts?
+
+These belong to the HR Round.
+
+Do not generate motivational or personality questions.
+
+Every question must test technical or professional role-specific knowledge.
+
+==================================================
+6. QUESTION DIFFICULTY
+==================================================
+
+Generate exactly 6 questions.
+
+Q1: easy
+Q2: easy
+Q3: easy
+Q4: medium
+Q5: medium
+Q6: medium
+
+Questions should gradually become more challenging.
+
+==================================================
+7. TIMER RULES
+==================================================
 
 Basic definition: 60-90 seconds.
+
 Concept explanation: 90-120 seconds.
-Comparison question: 90-120 seconds.
-Simple practical scenario: 120-180 seconds.
+
+Comparison: 90-120 seconds.
+
+Practical scenario: 120-180 seconds.
+
 Easy coding question: 180-300 seconds.
+
 Medium coding question: 300-420 seconds.
-Non-coding role scenario: 120-240 seconds.
 
-Minimum timer is 60 seconds.
+Non-coding scenario: 120-240 seconds.
 
-Choose a timer according to the expected complexity.
-Do not use the same timer for every question.
-Keep questions challenging but achievable.
+Minimum timer: 60 seconds.
 
-=========================
-FINAL VALIDATION
-=========================
+Choose timers according to question complexity.
 
-Before returning:
-- Generate exactly 6 questions.
-- Match all questions to the selected role.
-- Start with easy questions and progress to medium.
-- Use the required difficulty order.
-- Avoid repeated concepts within the interview.
-- Vary question topics and wording.
-- Keep coding questions beginner-friendly.
-- Ensure timers are numeric.
-- Include only question, difficulty and timer in each object.
-- Return valid JSON only.
+==================================================
+8. QUESTION UNIQUENESS
+==================================================
 
-Example format:
+- Generate different combinations of questions.
+- Avoid repeating previous questions.
+- Avoid repeated concepts.
+- Vary question wording.
+- Do not use a fixed question list.
+- Use resume skills and projects when available.
+- Do not claim guaranteed uniqueness without previous question data.
+
+==================================================
+9. OUTPUT VALIDATION
+==================================================
+
+Return a valid JSON array containing EXACTLY 6 objects.
+
+Each object must contain ONLY:
+
+- question
+- difficulty
+- timer
+
+Example:
+
 [
   {
-    "question": "What is React and why do we use it?",
+    "question": "What is the difference between let, const and var in JavaScript?",
     "difficulty": "easy",
     "timer": 90
   },
   {
-    "question": "What is the difference between props and state?",
+    "question": "What is the difference between props and state in React?",
     "difficulty": "easy",
     "timer": 90
   },
   {
-    "question": "What is useState used for?",
+    "question": "What is middleware in Express.js?",
     "difficulty": "easy",
-    "timer": 75
+    "timer": 90
   },
   {
-    "question": "How do you fetch data from an API in React?",
+    "question": "How does your frontend communicate with your backend?",
     "difficulty": "medium",
-    "timer": 120
+    "timer": 150
   },
   {
-    "question": "Write a function to reverse a string.",
+    "question": "Write a JavaScript function to remove duplicate elements from an array.",
     "difficulty": "medium",
     "timer": 240
   },
   {
-    "question": "How does your frontend communicate with your backend?",
+    "question": "How would you handle an API failure in your MERN application?",
     "difficulty": "medium",
     "timer": 150
   }

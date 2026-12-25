@@ -11,7 +11,7 @@ const HomeFooter = () => {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white">
             <GiArtificialHive size={17} />
           </span>
-          Interview<span className="text-[#ab2552]">AI</span>
+          Interview<span className="text-[var(--color-coral-primary)]">AI</span>
         </a>
 
         <p className="text-xs text-gray-500">

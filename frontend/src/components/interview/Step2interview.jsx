@@ -456,7 +456,7 @@ function Step2interview({ interviewData, user }) {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <button type="button" onClick={handleBack} className="text-left">
             <h1 className="text-base font-bold tracking-tight text-gray-900">
-              Interview<span className="text-[#ab2552]">AI</span>
+              Interview<span className="text-[var(--color-coral-primary)]">AI</span>
             </h1>
             <p className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">
               Interview Prep
@@ -731,7 +731,7 @@ function Step2interview({ interviewData, user }) {
                 type="button"
                 onClick={() => submit()}
                 disabled={loading || !answer.trim() || !interviewStarted}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#a02747] px-5 text-sm font-semibold text-white hover:bg-[#9e1d3f] disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto sm:w-auto sm:min-w-40"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-coral-primary)] px-5 text-sm font-semibold text-white hover:bg-coral-primary-hover disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto sm:w-auto sm:min-w-40"
               >
                 {loading ? (
                   <>

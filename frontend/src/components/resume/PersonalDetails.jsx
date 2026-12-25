@@ -14,7 +14,7 @@ const PersonalDetails = ({ personal, updatePersonal }) => {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5">
       <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-slate-800">
-        <UserRound size={20} className="text-[#ab2552]" />
+        <UserRound size={20} className="text-[var(--color-coral-primary)]" />
         Personal Details
       </h2>
 
@@ -29,7 +29,7 @@ const PersonalDetails = ({ personal, updatePersonal }) => {
               value={personal[field.key] || ""}
               onChange={(e) => updatePersonal(field.key, e.target.value)}
               placeholder={field.placeholder}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#ab2552] focus:ring-2 focus:ring-pink-100"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-coral-primary)] focus:ring-2 focus:ring-pink-100"
             />
           </label>
         ))}

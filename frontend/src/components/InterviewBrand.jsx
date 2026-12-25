@@ -11,7 +11,7 @@ const InterviewBrand = () => {
 
       <div>
         <h1 className="font-bold tracking-tight text-gray-900">
-          Interview<span className="text-[#ab2552]">AI</span>
+          Interview<span className="text-[var(--color-coral-primary)]">AI</span>
         </h1>
 
         <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-400">

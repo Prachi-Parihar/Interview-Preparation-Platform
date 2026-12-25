@@ -32,12 +32,12 @@ const ProjectsSection = ({ projects, setProjects }) => {
     <section className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-800">
-          <FolderGit2 size={20} className="text-[#ab2552]" />
+          <FolderGit2 size={20} className="text-[var(--color-coral-primary)]" />
           Projects
         </h2>
         <button
           onClick={addProject}
-          className="flex items-center gap-1.5 rounded-lg bg-[#ab2552] px-3 py-2 text-sm font-medium text-white hover:bg-[#8f1d43]"
+          className="flex items-center gap-1.5 rounded-lg bg-[var(--color-coral-primary)] px-3 py-2 text-sm font-medium text-white hover:bg-coral-primary-hover"
         >
           <Plus size={16} /> Add Project
         </button>
@@ -75,7 +75,7 @@ const ProjectsSection = ({ projects, setProjects }) => {
                   updateProject(project.id, "title", e.target.value)
                 }
                 placeholder="Project name"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#ab2552]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-coral-primary)]"
               />
 
               <input
@@ -84,7 +84,7 @@ const ProjectsSection = ({ projects, setProjects }) => {
                   updateProject(project.id, "technologies", e.target.value)
                 }
                 placeholder="Technologies: React, Node.js, MongoDB..."
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#ab2552]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-coral-primary)]"
               />
 
               <textarea
@@ -94,7 +94,7 @@ const ProjectsSection = ({ projects, setProjects }) => {
                 }
                 placeholder="What does the project do? What did you build?"
                 rows={3}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#ab2552]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-coral-primary)]"
               />
 
               <input
@@ -103,7 +103,7 @@ const ProjectsSection = ({ projects, setProjects }) => {
                   updateProject(project.id, "link", e.target.value)
                 }
                 placeholder="GitHub or live project URL"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#ab2552]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-coral-primary)]"
               />
             </div>
           </div>

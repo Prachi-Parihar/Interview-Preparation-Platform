@@ -16,6 +16,7 @@ import {
   FiStar,
 } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
+import ProfilePicture from "./ProfilePicture.jsx";
 
 function Sidebar({
   user,
@@ -67,7 +68,7 @@ function Sidebar({
           {expanded && (
             <div className="whitespace-nowrap">
               <h1 className="font-bold tracking-tight text-gray-900">
-                Interview<span className="text-[#ab2552]">AI</span>
+                Interview<span className="text-[var(--color-coral-primary)]">AI</span>
               </h1>
               <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-400">
                 Interview Prep
@@ -117,7 +118,7 @@ function Sidebar({
             if (isMobile) setMobileOpen(false);
           }}
           title={!expanded ? "Create Interview" : undefined}
-          className={`flex w-full items-center gap-2 rounded-xl bg-[#87214d] py-3 text-sm font-semibold text-white transition hover:bg-[#ab2551] ${
+          className={`flex w-full items-center gap-2 rounded-xl bg-[var(--color-coral-primary)] py-3 text-sm font-semibold text-white transition hover:bg-coral-primary-hover ${
             expanded ? "justify-center px-2.5" : "justify-center px-0"
           }`}
         >
@@ -154,7 +155,7 @@ function Sidebar({
             >
               <span
                 className={`flex w-4 shrink-0 justify-center ${
-                  active ? "text-white" : "group-hover:text-[#ab2552]"
+                  active ? "text-white" : "group-hover:text-coral-primary"
                 }`}
               >
                 {item.icon}
@@ -170,19 +171,21 @@ function Sidebar({
 
       <div className="mt-auto shrink-0 border-t border-black/5 p-3">
         <div
-          className={`mb-3 flex items-center gap-3 rounded-xl bg-[#F5F5F3] p-2 ${
+          className={`mb-3 flex items-center gap-3 rounded-xl bg-[var(--color-coral-background)] p-2 ${
             expanded ? "" : "justify-center"
           }`}
           title={!expanded ? user?.name || "Developer" : undefined}
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#d14d75] text-sm font-bold text-white">
-            {(user?.name?.trim()?.charAt(0) || "D").toUpperCase()}
-          </div>
+          <ProfilePicture
+            user={user}
+            className="h-9 w-9"
+            imageClassName="ring-2 ring-white"
+          />
 
           {expanded && (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-gray-900">
-                {user?.name || "Developer"}
+              <p className="max-w-[160px] truncate text-sm font-semibold text-gray-900">
+                {user?.name || user?.username || "Developer"}
               </p>
               <p className="truncate text-[11px] text-gray-500">
                 {user?.email || "Email not available"}

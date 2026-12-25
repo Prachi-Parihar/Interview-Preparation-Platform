@@ -5,10 +5,10 @@ import { steps } from "../../data/homeData";
 
 const HowItWorks = () => {
   return (
-    <section id="about" className="scroll-mt-20 border-y border-black/5 bg-[#FAFAFA] py-20 sm:py-24">
+    <section id="about" className="scroll-mt-20 border-y border-black/5 bg-[var(--color-coral-background)] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ab2552]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-coral-primary)]">
             Your preparation plan
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-5xl">

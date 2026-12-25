@@ -10,11 +10,12 @@ const SESSION_TTL = 7 * 24 * 60 * 60;
 
 const cookieOptions = {
   httpOnly: true,
-  secure: true,
-  sameSite: "none",
+  secure: false,
+  sameSite: "lax",
   path: "/",
   maxAge: SESSION_TTL * 1000,
 };
+
 
 export const GoogleAuth = async (req, res) => {
   try {
@@ -28,18 +29,40 @@ export const GoogleAuth = async (req, res) => {
 
     const decoded = await getAuth(firebaseApp).verifyIdToken(token);
 
+    const email = decoded.email?.toLowerCase().trim();
+
+    if (!email || !decoded.email_verified) {
+      return res.status(401).json({
+        message: "Verified Google email is required",
+      });
+    }
+
+    // First check Firebase UID
     let user = await User.findOne({
       firebaseUid: decoded.uid,
     });
 
+    // If UID does not exist, check email
+    if (!user) {
+      user = await User.findOne({ email });
+
+      // Link existing account with Firebase UID
+      if (user) {
+        user.firebaseUid = decoded.uid;
+        await user.save();
+      }
+    }
+
+    // Create new user only if no account exists
     if (!user) {
       user = await User.create({
         firebaseUid: decoded.uid,
-        username: decoded.name || decoded.email?.split("@")[0],
-        email: decoded.email,
+        username: decoded.name || email.split("@")[0],
+        email,
       });
     }
 
+    // Create Redis session
     const sessionId = crypto.randomUUID();
 
     const sessionData = {
@@ -47,6 +70,7 @@ export const GoogleAuth = async (req, res) => {
       email: user.email,
       username: user.username,
       interviewCoins: user.interviewCoins,
+      profilePicture: user.profilePicture || null,
     };
 
     await redis.set(
@@ -56,12 +80,14 @@ export const GoogleAuth = async (req, res) => {
       SESSION_TTL
     );
 
+    // Set session cookie
     res.cookie(SESSION_COOKIE, sessionId, cookieOptions);
 
     return res.status(200).json({
       message: "User authenticated successfully",
       user,
     });
+
   } catch (error) {
     console.error("Google Auth Error:", error);
 
@@ -70,6 +96,7 @@ export const GoogleAuth = async (req, res) => {
     });
   }
 };
+
 
 export const Logout = async (req, res) => {
   try {
@@ -81,8 +108,8 @@ export const Logout = async (req, res) => {
 
     res.clearCookie(SESSION_COOKIE, {
       httpOnly: true,
-      secure: true,
-      sameSite: "none",
+      secure: false,
+      sameSite: "lax",
       path: "/",
     });
 
