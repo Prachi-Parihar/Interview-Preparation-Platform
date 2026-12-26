@@ -197,6 +197,8 @@ export const submitAnswer = async (req, res) => {
                 status: savedInterview.status,
             });
 
+            await redis.del(`interviews:${userId}`);
+
             const report = await summaryAgent({
                 role: savedInterview.role,
                 type: savedInterview.type,
@@ -209,8 +211,6 @@ export const submitAnswer = async (req, res) => {
             savedInterview.weaknesses = report.weaknesses;
             savedInterview.recommendations = report.recommendations;
             await savedInterview.save();
-
-            await redis.del(`interviews:${userId}`);
 
             return res.status(200).json({
                 success: true,
@@ -366,6 +366,17 @@ export const getAllInterviews = async (req, res) => {
             completedCount: averageData[0]?.completedCount ?? 0,
             totalScore: averageData[0]?.totalScore ?? 0,
             averageScore,
+            completedOverallScores: completed.map(
+                (item) => item.overallScore
+            ),
+            scoreScaleWarning:
+                completed.some(
+                    (item) =>
+                        Number(item.overallScore) > 0 &&
+                        Number(item.overallScore) <= 10
+                )
+                    ? "Some completed scores are 0-10 scale"
+                    : "No 0-10 score detected",
         });
 
         const stats = {
