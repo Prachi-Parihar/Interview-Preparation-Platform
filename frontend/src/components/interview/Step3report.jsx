@@ -31,10 +31,7 @@ function Step3report({ report, user }) {
     ? data.recommendations
     : [];
 
-  const score = Math.min(
-    Math.max(Number(data.overallScore) || 0, 0),
-    100
-  );
+  const score = data.overallScore ?? 0;
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">

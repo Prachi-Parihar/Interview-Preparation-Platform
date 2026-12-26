@@ -1,9 +1,6 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
 import interviewState from "./state.js";
-import { feedbackNode, interviewNode, summaryNode } from "./nodes.js";
-import { interviewAgent } from "../agents/interviewAgent.js";
-import { feedbackAgent } from "../agents/feedbackAgent.js";
-import { summaryAgent } from "../agents/summaryAgent.js";
+import { feedbackNode, interviewNode } from "./nodes.js";
 
 function router(state){
     switch (state.action){
@@ -18,19 +15,9 @@ function router(state){
     }
 }
 
-function feedbackRouter(state) {
-    if(state.completed) {
-        return "summaryAgent";
-    }
-
-    return END;
-}
-
-
 const graph = new StateGraph(interviewState)
 .addNode("interviewAgent", interviewNode)
 .addNode("feedbackAgent", feedbackNode)
-.addNode("summaryAgent", summaryNode)
 
 .addConditionalEdges(
     START,
@@ -44,18 +31,7 @@ const graph = new StateGraph(interviewState)
     "interviewAgent",
     END
 )
-.addConditionalEdges(
-    "feedbackAgent",
-    feedbackRouter,
-    {
-        summaryAgent: "summaryAgent",
-        [END]: END
-    }
-)
-.addEdge(
-    "summaryAgent",
-    END
-)
+.addEdge("feedbackAgent", END)
 .compile()
 
 export default graph

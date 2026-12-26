@@ -1,5 +1,5 @@
 import llm from "../config/llm.js";
-import summaryPrompt from "../prompts/SummaryPrompt.js";
+import summaryPrompt, { validateSummary } from "../prompts/SummaryPrompt.js";
 
 export const summaryAgent = async (data) => {
     try{
@@ -12,10 +12,15 @@ export const summaryAgent = async (data) => {
         .replace(/```/g, "")
         .trim();
 
-        return JSON.parse(cleaned);
+        const parsed = JSON.parse(cleaned);
+
+        if (!validateSummary(parsed, data.questions)) {
+            throw new Error("Invalid summary response");
+        }
+
+        return parsed;
     }catch (error) {
-        console.log("Summary Agent Parse Error");
-        console.log(response.content);
+        console.error("Summary Agent Error:", error);
 
         throw new Error("Failed to generate summary");
     }

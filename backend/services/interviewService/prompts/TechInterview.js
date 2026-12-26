@@ -31,16 +31,15 @@ Previously asked questions: ${JSON.stringify(previousQuestions)}
 </candidate_data>
 
 ## Question plan (follow this order)
-1. easy: a core fundamental of the role
-2. easy: a conceptual comparison ("when would you use X over Y, and why")
-3. medium: the main framework or technology of the role
-4. medium: practical implementation in a real application
-5. hard: a coding problem (for non-coding roles: a role-specific problem-solving scenario)
-6. hard: debugging, optimisation or basic system design scenario
+1. A core fundamental of the role
+2. A conceptual comparison of two common choices
+3. The main framework or technology of the role
+4. A practical implementation in a small application
+5. A short coding problem for software roles, or a small role-specific problem for non-coding roles
+6. A focused debugging or optimisation task
 
 ## Topics
 - Choose topics that belong to this role only. For example: a frontend role gets JavaScript, React, browser and performance; a backend role gets Node.js, APIs, databases and authentication; a full stack role gets a balance of both; QA, DevOps, data and security roles get their own tools and practices.
-- "Hard" means hard for a fresher, not for a senior engineer.
 - Each question must test a different concept.
 
 ## Resume personalisation (only if a resume is given)
@@ -50,25 +49,25 @@ Previously asked questions: ${JSON.stringify(previousQuestions)}
 
 ## Coding question
 - Include it for every software development role; never for non-coding roles.
-- State the task, one example input and output, and any constraint, inside the question text.
-- It must be solvable in 5-10 minutes. Prefer fresh problems over very common ones such as reversing a string or palindrome.
+- Keep it solvable in 3-5 minutes.
+- Include only the task, one example input/output, and one constraint.
+- Prefer a fresh problem over common tasks such as reversing a string or palindrome.
 
 ## Quality rules
-- One main question per item, clear simple English, no multi-part lists.
+- Every question has one main ask, clear simple English, and at most 25 words.
+- No big scenario, system design, multi-part question or list of sub-questions.
 - No HR or personality questions.
 - Do not repeat or rephrase anything in the previously asked questions.
 - Vary topics and scenarios from one interview to the next.
 
-## Timer (integer seconds, based on real complexity)
-- easy: 60-120
-- medium: 120-240
-- hard scenario: 180-300
-- hard coding: 300-600
+## Timer (integer seconds)
+- Use 120-180 seconds for conceptual questions.
+- Use 180-300 seconds for coding, debugging or optimisation questions.
 
 ## Output
 Return ONLY a valid JSON array of exactly 6 objects. No markdown, code fences or extra text. Each object has exactly these keys:
-[{"question":"<question text>","difficulty":"easy","timer":90}]
-"difficulty" must be "easy", "medium" or "hard", matching the question plan.
+[{"question":"<question text>","difficulty":"medium","timer":150}]
+"difficulty" must be "medium" for every question.
 `;
 
 export default techInterviewPrompt;

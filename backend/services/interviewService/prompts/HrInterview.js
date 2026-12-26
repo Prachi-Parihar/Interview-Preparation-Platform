@@ -32,18 +32,18 @@ Previously asked questions: ${JSON.stringify(previousQuestions)}
 </candidate_data>
 
 ## Question plan (follow this order)
-1. easy: self-introduction, in a natural wording
-2. easy: motivation, interest in the role or career goals
-3. medium: teamwork or communication
-4. medium: behavioural, about a real past experience (learning, feedback, failure, deadline)
-5. hard: situational, about conflict or competing priorities
-6. hard: situational or behavioural, about accountability, pressure or an ethical choice
+1. A natural self-introduction
+2. Motivation, interest in the role or career goals
+3. Teamwork or communication
+4. A behavioural question about a real past experience
+5. A small situational question about conflict or competing priorities
+6. A small situational question about accountability, pressure or an ethical choice
 
 ## Rules
 - Each question tests a different competency.
-- One question per item, simple English, under 35 words, no multi-part questions.
+- Every question has one main ask, simple English, and at most 25 words.
+- No big scenario, multi-part question or list of sub-questions.
 - Past experiences may come from college, projects or internships. Never assume job experience.
-- "Hard" means a harder judgement call for a fresher, never technical.
 - No technical or coding questions, and no testing of programming knowledge.
 - Never ask about age, religion, caste, gender, marital status, family plans, health, disability or politics.
 - Apart from question 1, do not repeat or rephrase any previously asked question. For question 1, use a different wording if possible.
@@ -54,14 +54,12 @@ Previously asked questions: ${JSON.stringify(previousQuestions)}
 - Never invent projects, achievements or experience.
 
 ## Timer (integer seconds)
-- easy: 60-90
-- medium: 90-120
-- hard: 120-150
+- Use 90-120 seconds for every question.
 
 ## Output
 Return ONLY a valid JSON array of exactly 6 objects. No markdown, code fences or extra text. Each object has exactly these keys:
-[{"question":"<question text>","difficulty":"easy","timer":75}]
-"difficulty" must be "easy", "medium" or "hard", matching the question plan.
+[{"question":"<question text>","difficulty":"medium","timer":105}]
+"difficulty" must be "medium" for every question.
 `;
 
 export default hrInterviewPrompt;

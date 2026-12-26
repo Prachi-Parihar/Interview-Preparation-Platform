@@ -59,8 +59,8 @@ const questionSchema = new mongoose.Schema({
     },
     difficulty: {
         type: String,
-        enum: ["easy", "medium", "hard"],
-        default: "easy",
+        enum: ["medium"],
+        default: "medium",
     },
     timer: {
         type: Number,

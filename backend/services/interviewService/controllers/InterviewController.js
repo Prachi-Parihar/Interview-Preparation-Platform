@@ -1,7 +1,10 @@
 
+import mongoose from "mongoose";
 import redis from "../../../shared/redis/redis.js";
 import graph from "../graph/graph.js";
 import Interview from "../models/interviewModel.js";
+import { summaryAgent } from "../agents/summaryAgent.js";
+import { computeOverallScore } from "../prompts/SummaryPrompt.js";
 
 export const startInterview = async (req, res) => {
     try {
@@ -149,17 +152,45 @@ export const submitAnswer = async (req, res) => {
         currentQuestion.feedback = result.feedback;
         currentInterview.currentQuestion++;
 
+        await currentInterview.save();
+
         if (completed) {
-            currentInterview.status = "completed";
-            currentInterview.overallScore = result.report.overallScore;
-            currentInterview.summary = result.report.summary;
-            currentInterview.strengths = result.report.strengths;
-            currentInterview.weaknesses = result.report.weaknesses;
-            currentInterview.recommendations =
-                result.report.recommendations;
+            const savedInterview = await Interview.findOne({
+                _id: interviewId,
+                userId,
+            });
+
+            if (!savedInterview) {
+                throw new Error("Saved interview not found");
+            }
+
+            const overallScore = computeOverallScore(
+                savedInterview.questions
+            );
+            const report = await summaryAgent({
+                role: savedInterview.role,
+                type: savedInterview.type,
+                questions: savedInterview.questions,
+                overallScore,
+            });
+
+            savedInterview.overallScore = overallScore;
+            savedInterview.status = "completed";
+            savedInterview.summary = report.summary;
+            savedInterview.strengths = report.strengths;
+            savedInterview.weaknesses = report.weaknesses;
+            savedInterview.recommendations = report.recommendations;
+            await savedInterview.save();
+
+            await redis.del(`interviews:${userId}`);
+
+            return res.status(200).json({
+                success: true,
+                completed: true,
+                interview: savedInterview,
+            });
         }
 
-        await currentInterview.save();
         console.log("INTERVIEW SAVED:", {
             index,
             userAnswer: currentInterview.questions[index].userAnswer,
@@ -168,14 +199,6 @@ export const submitAnswer = async (req, res) => {
         });
 
         await redis.del(`interviews:${userId}`);
-
-        if (completed) {
-            return res.status(200).json({
-                success: true,
-                completed: true,
-                interview: currentInterview,
-            });
-        }
 
         return res.status(200).json({
             success: true,
@@ -242,19 +265,44 @@ export const getAllInterviews = async (req, res) => {
             return res.status(200).json(JSON.parse(cache));
         }
 
-        const interviews = await Interview.find({ userId }).sort({
-            createdAt: -1,
-        });
-const completed = interviews.filter(
-  (item) =>
-    item.status === "completed" &&
-    item.questions?.length > 0 &&
-    item.questions.every(
-      (question) =>
-        typeof question.userAnswer === "string" &&
-        question.userAnswer.trim().length > 0
-    )
-);
+        if (!mongoose.isValidObjectId(userId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user id",
+            });
+        }
+
+        const objectUserId = new mongoose.Types.ObjectId(userId);
+        const [interviews, averageData] = await Promise.all([
+            Interview.find({ userId: objectUserId }).sort({
+                createdAt: -1,
+            }),
+            Interview.aggregate([
+                {
+                    $match: {
+                        userId: objectUserId,
+                        status: "completed",
+                    },
+                },
+                {
+                    $group: {
+                        _id: null,
+                        totalScore: {
+                            $sum: {
+                                $ifNull: ["$overallScore", 0],
+                            },
+                        },
+                        completedCount: {
+                            $sum: 1,
+                        },
+                    },
+                },
+            ]),
+        ]);
+
+        const completed = interviews.filter(
+            (item) => item.status === "completed"
+        );
 
      const totalQuestions = interviews.reduce(
   (sum, item) =>
@@ -268,20 +316,18 @@ const completed = interviews.filter(
 );
 
         const averageScore =
-            completed.length > 0
-                ? Number(
-                      completed.reduce(
-                          (sum, item) => sum + (item.overallScore || 0),
-                          0
-                      ) / completed.length
-                  ).toFixed(1)
+            averageData.length > 0
+                ? Math.round(
+                      averageData[0].totalScore /
+                          averageData[0].completedCount
+                  )
                 : 0;
 
         const stats = {
             totalInterviews: interviews.length,
             totalQuestions,
             completed: completed.length,
-            averageScore: Number(averageScore),
+            averageScore,
         };
 
         const getAverageData = (list) => {

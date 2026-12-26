@@ -1,6 +1,5 @@
 import { feedbackAgent } from "../agents/feedbackAgent.js";
 import { interviewAgent } from "../agents/interviewAgent.js";
-import { summaryAgent } from "../agents/summaryAgent.js";
 
 export async function interviewNode(state) {
     const questions = await interviewAgent({
@@ -33,17 +32,5 @@ export async function feedbackNode(state){
     console.log("FEEDBACK NODE OUTPUT:", feedback);
     return {
         feedback
-    }
-}
-
-
-export async function summaryNode(state) {
-    const report = await summaryAgent({
-        role:state.role,
-        type:state.type,
-        questions:state.questions,
-    })
-    return{
-        report
     }
 }

@@ -238,7 +238,7 @@ function Dashboard({ user, setUser }) {
 
               <Statbox
                 label="Average Score"
-                value={`${Math.round(stats.averageScore)}%`}
+                value={`${stats.averageScore}%`}
                 subHighlight="Completed Only"
                 sub="Average Performance"
                 index={3}
