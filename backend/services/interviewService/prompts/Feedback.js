@@ -1,8 +1,10 @@
-const feedbackPrompt = ({ question, answer, difficulty, type, role, expectedAnswer }) => {
+const feedbackPrompt = ({ question, answer, userAnswer, difficulty, type, role, expectedAnswer }) => {
   const isHR = String(type || "technical").toLowerCase() === "hr";
 
-  const candidateAnswer =
-    typeof answer === "string" ? answer : answer == null ? "" : JSON.stringify(answer);
+  const raw = answer || userAnswer || "";
+  const candidateAnswer = typeof raw === "string" ? raw.trim() : JSON.stringify(raw);
+
+  console.log("CANDIDATE ANSWER:", candidateAnswer);
 
   return `
 You are a Senior ${isHR ? "HR" : "Technical"} Interviewer evaluating ONE answer from a fresher / entry-level candidate, right after a live interview. Be strict but fair.
