@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -21,39 +22,52 @@ function App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const getUser = async () => {
+    let isMounted = true;
+
+    const initializeApp = async () => {
       try {
-        const data = await getCurrentUser();
-        setUser(data?.user || null);
+        const currentUser = await getCurrentUser();
+
+        if (!isMounted) return;
+
+        setUser(currentUser);
+
+        if (currentUser) {
+          try {
+            const result = await getResume();
+
+            if (isMounted) {
+              dispatch(setResume(result?.data));
+            }
+          } catch (error) {
+            console.error("Get Resume Error:", error);
+          }
+        }
       } catch (error) {
-        setUser(null);
+        if (isMounted) {
+          setUser(null);
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
-    getUser();
-  }, []);
+    initializeApp();
 
-  useEffect(() => {
-    if (!user) return;
-
-    const getResumeData = async () => {
-      try {
-        const result = await getResume();
-        dispatch(setResume(result?.data));
-      } catch (error) {
-        console.error("Get Resume Error:", error);
-      }
+    return () => {
+      isMounted = false;
     };
-
-    getResumeData();
-  }, [user, dispatch]);
+  }, [dispatch]);
 
   if (loading) {
     return (
-      <div className="fixed top-0 left-0 w-full z-[9999]">
-        <div className="h-1 bg-black animate-pulse w-full" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white gap-4">
+        <div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+        <p className="text-sm text-gray-500 font-medium">
+          Preparing your InterviewOS...
+        </p>
       </div>
     );
   }
@@ -119,6 +133,8 @@ function App() {
           user ? <Roadmap user={user} setUser={setUser} /> : <Navigate to="/" replace />
         }
       />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -91,8 +91,8 @@ export const GoogleAuth = async (req, res) => {
   } catch (error) {
     console.error("Google Auth Error:", error);
 
-    return res.status(401).json({
-      message: "Google authentication failed",
+    return res.status(500).json({
+      message: "Google authentication failed due to a server error",
     });
   }
 };
