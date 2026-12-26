@@ -72,6 +72,10 @@ export const submitAnswer = async (req, res) => {
     try {
         const userId = req.headers["x-user-id"];
         const { interviewId, answer } = req.body;
+        console.log("SUBMIT ANSWER REQUEST:", {
+            interviewId,
+            answer,
+        });
 
         if (!interviewId || !answer) {
             return res.status(400).json({
@@ -101,6 +105,11 @@ export const submitAnswer = async (req, res) => {
 
         const index = currentInterview.currentQuestion;
         const currentQuestion = currentInterview.questions[index];
+        console.log("CURRENT QUESTION:", {
+            index,
+            question: currentQuestion?.question,
+            answer,
+        });
 
         if (!answer || !answer.trim()) {
     return res.status(400).json({
@@ -117,6 +126,10 @@ export const submitAnswer = async (req, res) => {
         }
 
         currentQuestion.userAnswer = answer;
+        console.log("ANSWER SAVED ON QUESTION:", {
+            index,
+            userAnswer: currentQuestion.userAnswer,
+        });
 
         const completed =
     index === currentInterview.questions.length - 1;
@@ -131,6 +144,7 @@ export const submitAnswer = async (req, res) => {
             type: currentInterview.type,
             questions: currentInterview.questions,
         });
+        console.log("GRAPH FEEDBACK RESULT:", result);
 
         currentQuestion.feedback = result.feedback;
         currentInterview.currentQuestion++;
@@ -146,6 +160,12 @@ export const submitAnswer = async (req, res) => {
         }
 
         await currentInterview.save();
+        console.log("INTERVIEW SAVED:", {
+            index,
+            userAnswer: currentInterview.questions[index].userAnswer,
+            feedback: currentInterview.questions[index].feedback,
+            currentQuestion: currentInterview.currentQuestion,
+        });
 
         await redis.del(`interviews:${userId}`);
 

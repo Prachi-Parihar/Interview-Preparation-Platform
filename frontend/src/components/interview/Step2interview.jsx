@@ -361,10 +361,15 @@ function Step2interview({ interviewData, user }) {
     stopMic();
 
     try {
+      console.log("SUBMIT ANSWER API BODY:", {
+        interviewId: interviewData?.interviewId,
+        answer: finalAnswer,
+      });
       const response = await submitAnswer({
         interviewId: interviewData?.interviewId,
         answer: finalAnswer,
       });
+      console.log("SUBMIT ANSWER API RESPONSE:", response);
 
       if (!response?.success) {
         throw new Error(
@@ -373,6 +378,7 @@ function Step2interview({ interviewData, user }) {
       }
 
       setFeedback(response?.feedback || null);
+      console.log("FRONTEND FEEDBACK:", response?.feedback);
 
       if (response?.completed === true) {
         await speakText(

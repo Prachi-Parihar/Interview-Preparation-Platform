@@ -4,7 +4,11 @@ const feedbackPrompt = ({ question, answer, userAnswer, difficulty, type, role, 
   const raw = answer || userAnswer || "";
   const candidateAnswer = typeof raw === "string" ? raw.trim() : JSON.stringify(raw);
 
-  console.log("CANDIDATE ANSWER:", candidateAnswer);
+  console.log("FEEDBACK PROMPT INPUT:", {
+    answer,
+    userAnswer,
+    candidateAnswer,
+  });
 
   return `
 You are a Senior ${isHR ? "HR" : "Technical"} Interviewer evaluating ONE answer from a fresher / entry-level candidate, right after a live interview. Be strict but fair.
