@@ -43,6 +43,9 @@ const interviewSlice = createSlice({
         state.loading = false;
 
         const data = action.payload;
+        console.log("DASHBOARD REDUX STATS:", {
+          averageScore: data?.stats?.averageScore,
+        });
 
         state.stats = {
           ...initialState.stats,

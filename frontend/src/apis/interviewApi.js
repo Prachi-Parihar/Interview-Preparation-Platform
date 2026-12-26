@@ -33,6 +33,9 @@ export const submitAnswer = async (data) => {
 export const getAllInterviews = async () => {
   try {
     const response = await api.get("/interview/all");
+    console.log("DASHBOARD API RESPONSE:", {
+      averageScore: response.data?.stats?.averageScore,
+    });
     return response.data;
   } catch (error) {
     console.log("Get All Interviews Error:", error);

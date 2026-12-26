@@ -154,19 +154,49 @@ export const submitAnswer = async (req, res) => {
 
         await currentInterview.save();
 
+        const savedInterview = await Interview.findOne({
+            _id: interviewId,
+            userId,
+        });
+
+        if (!savedInterview) {
+            throw new Error("Saved interview not found");
+        }
+
+        console.log("FEEDBACK SAVED:", {
+            interviewId,
+            questionIndex: index,
+            feedbackScore:
+                savedInterview.questions[index]?.feedback?.score,
+            feedbackSaved:
+                savedInterview.questions[index]?.feedback?.score !==
+                undefined,
+        });
+
         if (completed) {
-            const savedInterview = await Interview.findOne({
-                _id: interviewId,
-                userId,
-            });
-
-            if (!savedInterview) {
-                throw new Error("Saved interview not found");
-            }
-
             const overallScore = computeOverallScore(
                 savedInterview.questions
             );
+
+            console.log("LATEST INTERVIEW AFTER FEEDBACK SAVE:", {
+                interviewId,
+                status: savedInterview.status,
+                questionScores: savedInterview.questions.map(
+                    (question) => question.feedback?.score
+                ),
+                overallScore,
+            });
+
+            savedInterview.overallScore = overallScore;
+            savedInterview.status = "completed";
+            await savedInterview.save();
+
+            console.log("OVERALL SCORE AND STATUS SAVED:", {
+                interviewId,
+                overallScore: savedInterview.overallScore,
+                status: savedInterview.status,
+            });
+
             const report = await summaryAgent({
                 role: savedInterview.role,
                 type: savedInterview.type,
@@ -174,8 +204,6 @@ export const submitAnswer = async (req, res) => {
                 overallScore,
             });
 
-            savedInterview.overallScore = overallScore;
-            savedInterview.status = "completed";
             savedInterview.summary = report.summary;
             savedInterview.strengths = report.strengths;
             savedInterview.weaknesses = report.weaknesses;
@@ -260,9 +288,13 @@ export const getAllInterviews = async (req, res) => {
         const cache = await redis.get(`interviews:${userId}`);
 
         if (cache) {
-            console.log("Data served from Redis");
+            const cachedPayload = JSON.parse(cache);
+            console.log("DASHBOARD CACHE:", {
+                userId,
+                averageScore: cachedPayload?.stats?.averageScore,
+            });
 
-            return res.status(200).json(JSON.parse(cache));
+            return res.status(200).json(cachedPayload);
         }
 
         if (!mongoose.isValidObjectId(userId)) {
@@ -273,6 +305,11 @@ export const getAllInterviews = async (req, res) => {
         }
 
         const objectUserId = new mongoose.Types.ObjectId(userId);
+        console.log("DASHBOARD USER IDs:", {
+            headerUserId: userId,
+            objectUserId: objectUserId.toString(),
+        });
+
         const [interviews, averageData] = await Promise.all([
             Interview.find({ userId: objectUserId }).sort({
                 createdAt: -1,
@@ -322,6 +359,14 @@ export const getAllInterviews = async (req, res) => {
                           averageData[0].completedCount
                   )
                 : 0;
+
+        console.log("DASHBOARD AGGREGATE:", {
+            userId,
+            objectUserId: objectUserId.toString(),
+            completedCount: averageData[0]?.completedCount ?? 0,
+            totalScore: averageData[0]?.totalScore ?? 0,
+            averageScore,
+        });
 
         const stats = {
             totalInterviews: interviews.length,
@@ -396,6 +441,12 @@ export const getAllInterviews = async (req, res) => {
             technicalCount,
             hrCount,
         };
+
+        console.log("DASHBOARD API RESPONSE:", {
+            userId,
+            completed: stats.completed,
+            averageScore: payload.stats.averageScore,
+        });
 
         await redis.set(
             `interviews:${userId}`,
